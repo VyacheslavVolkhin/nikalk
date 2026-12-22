@@ -16,6 +16,8 @@ document.addEventListener("DOMContentLoaded", function() {
 		textarea.addEventListener('input', update);
 	});
 
+	
+
 
 	//select
 	const singleSelects = document.querySelectorAll('.frm-field select:not([multiple])');
@@ -518,3 +520,24 @@ document.addEventListener("DOMContentLoaded", function() {
 
 })
 
+// new 12.2026
+document.addEventListener("DOMContentLoaded", function() {
+
+	//copy button
+	document.querySelectorAll('.js-btn-copy').forEach(function(btn) {
+		btn.addEventListener('click', function(e) {
+			e.preventDefault();
+			const content = btn.getAttribute('data-content');
+			if (content) {
+				navigator.clipboard.writeText(content)
+					.then(() => {
+						// alert('Скопировано!');
+					})
+					.catch(err => {
+						// Обработка ошибок, если не удалось скопировать
+						alert('Ошибка копирования');
+					});
+			}
+		});
+	});
+})
