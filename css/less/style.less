@@ -654,6 +654,7 @@ textarea+.field-counter {
 	color: var(--clr-light);
 }
 @media (max-width: 1023px) {
+	
 	.tiles-box.tiles-new .items-wrap.wrap-main .item-wrap.wrap-full {
 		width: 100%;
 	}
@@ -1086,7 +1087,95 @@ textarea+.field-counter {
 		}
 	}
 }
+table {
+	tbody {
+		&:has(.js-tbl-btn-toggle:not(.active)) {
+			.tr-inner {
+				display: none !important;
+			}
+		}
+	}
+}
 @media (max-width: 1023px) {
+	table.tbl-activities:has(.tbl-inner) {
+		columns: 1;
+		column-gap: 0;
+		tbody {
+			&:has(.js-tbl-btn-toggle:not(.active)) {
+				tr:has(+.tr-inner) {
+					&.open {
+						border-bottom-left-radius: 10px;
+						border-bottom-right-radius: 10px;
+						margin-bottom: 10px;
+						border-bottom-color: var(--clr-blue);
+					}
+				}
+			}
+		}
+		.js-tr-action {
+			&:has(+.tr-inner) {
+				&.open {
+					border-bottom-left-radius: 0;
+					border-bottom-right-radius: 0;
+					margin-bottom: 0;
+					border-bottom-color: var(--clr-border-light);
+					padding-bottom: 0;
+				}
+			}
+			&+.tr-inner {
+				display: none;
+				border-color: var(--clr-blue);
+				padding-top: 10px;
+				padding-left: 0;
+				padding-right: 0;
+				tr {
+					border: none;
+					border-bottom: 1px solid var(--clr-border-light);
+					border-radius: 0;
+					padding: 0 10px 10px 10px;
+					&:last-child {
+						border-bottom: none;
+					}
+					td {
+						display: flex;
+						&:after {
+							left: 130px;
+						}
+					}
+				}
+				&>td {
+					display: block;
+					&:after {
+						display: none;
+					}
+				}
+			}
+			&.open {
+				&+.tr-inner {
+					display: block;
+					&>td {
+						display: block;
+					}
+				}
+			}
+		}
+		.tr-inner {
+			border-top-left-radius: 0;
+			border-top-right-radius: 0;
+			border-top: none;
+			colgroup {
+				display: none;
+			}
+			&>td {
+				padding: 0;
+				border: none;
+				display: block;
+				&:before {
+					display: none;
+				}
+			}
+		}
+	}
 	table.tbl-activities th.td-title-button.td-notitle[data-title]:before, table.tbl-activities td.td-title-button.td-notitle[data-title]:before {
 		display: none;
 	}
@@ -1219,6 +1308,30 @@ textarea+.field-counter {
 	
 }
 @media (min-width: 1024px) {
+	table {
+		&:has(.tbl-inner) {
+			&>tbody>tr {
+				background: none;
+				&:nth-child(2n) {
+					background: none;
+				}
+			}
+			&>tbody:nth-child(2n) {
+				background: var(--clr-bg-light);
+			}
+		}
+	}
+	table .tr-inner {
+		&>td, &>th {
+			padding: 15px;
+		}
+		.tbl-inner {
+			border-radius: 8px;
+			border: 1px solid #c2c7d0;
+			background: #fff;
+		}
+	}
+	
 	table .td-content-mobile {
 		display: none !important;
 	}
