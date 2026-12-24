@@ -886,6 +886,71 @@ textarea+.field-counter {
 }
 /* end new pages 05.2026 */
 /*  new pages 12.2026 */
+.elm-file-panel {
+	display: flex;
+	align-items: flex-start;
+	position: relative;
+	font-size: 9px;
+	line-height: 1.25;
+	color: var(--clr-base);
+	transition: all ease 0.2s;
+	gap: 5px;
+	text-align: left;
+	&:hover {
+		color: var(--clr-att);
+		.panel-ico {
+			filter: none;
+		}
+	}
+	.panel-info-wrap {
+		display: flex;
+		flex-direction: column;
+		gap: 0;
+		min-height: 24px;
+		justify-content: center;
+		max-width: calc(100% - 5px - 18px);
+	}
+	.panel-title, .panel-info {
+		display: block;
+		position: relative;
+		max-width: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.panel-info {
+		color: var(--clr-light);
+	}
+	.panel-ico {
+		width: 18px;
+		height: auto;
+		aspect-ratio: 28/36;
+		transition: all ease 0.2s;
+		filter: var(--filterAttToBase);
+	}
+}
+.td-items-wrap {
+	margin: 0 -5px;
+	width: calc(100% + 10px);
+	gap: 10px 0;
+	.item-wrap {
+		width: 100%;
+		padding: 0 5px;
+		margin: 0;
+	}
+}
+.js-tbl-btn-toggle.active {
+	&.btn-action-ico {
+		&:before {
+			filter: none;
+		}
+	}
+	&.elm-ico-counter {
+		.elm-ico {
+			filter: none;
+		}
+	}
+}
 .btn-action-ico {
 	&.ico-file {
 		&:before {
@@ -1097,6 +1162,26 @@ table {
 	}
 }
 @media (max-width: 1023px) {
+	.tbl-inner {
+		max-width: 100%;
+		display: block;
+		th, td {
+			max-width: 100%;
+		}
+		.td-items-wrap {
+			margin-left: 0;
+			margin-right: 0;
+			max-width: calc(100% - 140px);
+		}
+		td {
+			&:has(.td-items-wrap) {
+				align-items: flex-start;
+				&:before {
+					padding-top: 0;
+				}
+			}
+		}
+	}
 	table.tbl-activities:has(.tbl-inner) {
 		columns: 1;
 		column-gap: 0;
@@ -1251,7 +1336,19 @@ table {
 		}
 	}
 }
+@media (min-width: 640px) {
+	.td-items-wrap {
+		.item-wrap {
+			width: 50%;
+		}
+	}
+}
 @media (min-width: 744px) {
+	.td-items-wrap {
+		.item-wrap {
+			width: 25%;
+		}
+	}
 	.panel-info-box {
 		padding: 6px;
 		display: flex;
@@ -1308,6 +1405,25 @@ table {
 	
 }
 @media (min-width: 1024px) {
+	.elm-file-panel {
+		font-size: 14px;
+		gap: 8px;
+		.panel-ico {
+			width: 28px;
+		}
+		.panel-info-wrap {
+			min-height: 36px;
+		}
+	}
+	.td-items-wrap {
+		width: 100%;
+		gap: 10px;
+		.item-wrap {
+			width: auto;
+			padding: 0;
+			max-width: 100%;
+		}
+	}
 	table {
 		&:has(.tbl-inner) {
 			&>tbody>tr {
