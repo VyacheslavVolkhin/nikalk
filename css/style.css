@@ -8222,10 +8222,12 @@ textarea + .field-counter {
   padding: 0 5px;
   margin: 0;
 }
-.js-tbl-btn-toggle.active.btn-action-ico:before {
+.js-tbl-btn-toggle.active.btn-action-ico:before,
+.js-tbl-btn-toggle-one.active.btn-action-ico:before {
   filter: none;
 }
-.js-tbl-btn-toggle.active.elm-ico-counter .elm-ico {
+.js-tbl-btn-toggle.active.elm-ico-counter .elm-ico,
+.js-tbl-btn-toggle-one.active.elm-ico-counter .elm-ico {
   filter: none;
 }
 .btn-action-ico.ico-file:before {
@@ -8434,6 +8436,9 @@ textarea + .field-counter {
 table tbody:has(.js-tbl-btn-toggle:not(.active)) .tr-inner {
   display: none !important;
 }
+table tbody:has(.js-tbl-btn-toggle-one:not(.active)) .tr-inner {
+  display: none !important;
+}
 @media (max-width: 1023px) {
   .tbl-inner {
     max-width: 100%;
@@ -8460,6 +8465,12 @@ table tbody:has(.js-tbl-btn-toggle:not(.active)) .tr-inner {
     column-gap: 0;
   }
   table.tbl-activities:has(.tbl-inner) tbody:has(.js-tbl-btn-toggle:not(.active)) tr:has(+.tr-inner).open {
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    margin-bottom: 10px;
+    border-bottom-color: var(--clr-blue);
+  }
+  table.tbl-activities:has(.tbl-inner) tbody:has(.js-tbl-btn-toggle-one:not(.active)) tr:has(+.tr-inner).open {
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
     margin-bottom: 10px;

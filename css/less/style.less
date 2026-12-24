@@ -939,7 +939,8 @@ textarea+.field-counter {
 		margin: 0;
 	}
 }
-.js-tbl-btn-toggle.active {
+.js-tbl-btn-toggle.active,
+.js-tbl-btn-toggle-one.active {
 	&.btn-action-ico {
 		&:before {
 			filter: none;
@@ -1159,6 +1160,11 @@ table {
 				display: none !important;
 			}
 		}
+		&:has(.js-tbl-btn-toggle-one:not(.active)) {
+			.tr-inner {
+				display: none !important;
+			}
+		}
 	}
 }
 @media (max-width: 1023px) {
@@ -1187,6 +1193,16 @@ table {
 		column-gap: 0;
 		tbody {
 			&:has(.js-tbl-btn-toggle:not(.active)) {
+				tr:has(+.tr-inner) {
+					&.open {
+						border-bottom-left-radius: 10px;
+						border-bottom-right-radius: 10px;
+						margin-bottom: 10px;
+						border-bottom-color: var(--clr-blue);
+					}
+				}
+			}
+			&:has(.js-tbl-btn-toggle-one:not(.active)) {
 				tr:has(+.tr-inner) {
 					&.open {
 						border-bottom-left-radius: 10px;

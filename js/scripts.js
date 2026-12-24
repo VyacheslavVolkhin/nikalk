@@ -542,8 +542,10 @@ document.addEventListener("DOMContentLoaded", function() {
 	});
 
 
+
 	//btn tgl and add
 	let tglButtons = document.querySelectorAll('.js-tbl-btn-toggle')
+	let buttonsTglOne = document.querySelectorAll('.js-tbl-btn-toggle-one');
 	for (i = 0;i < tglButtons.length;i++) {
 		tglButtons[i].addEventListener('click', function(e) {
 			this.classList.contains('active') ? this.classList.remove('active') : this.classList.add('active')
@@ -551,6 +553,22 @@ document.addEventListener("DOMContentLoaded", function() {
 			return false
 		})
 	}
+	buttonsTglOne.forEach(function(button) {
+		button.addEventListener('click', function(e) {
+			e.preventDefault();
+			let toggleButtonsWrap = this.closest('.js-tbl-toggle-buttons');
+	
+			if (this.classList.contains('active')) {
+				this.classList.remove('active');
+			} else {
+				toggleButtonsWrap.querySelectorAll('.js-tbl-btn-toggle-one').forEach(function(btn) {
+					btn.classList.remove('active');
+				});
+				this.classList.add('active');
+			}
+			return false;
+		});
+	});
 	
 	
 })
